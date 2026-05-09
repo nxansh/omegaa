@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>NovaX AI Exam Platform</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Outfit',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#f4f7ff;
+      overflow-x:hidden;
+      color:#111827;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      width:500px;
+      height:500px;
+      background:#60a5fa;
+      top:-200px;
+      left:-100px;
+      border-radius:50%;
+      filter:blur(150px);
+      opacity:.4;
+      z-index:-1;
+    }
+
+    body::after{
+      content:'';
+      position:fixed;
+      width:500px;
+      height:500px;
+      background:#c084fc;
+      bottom:-250px;
+      right:-100px;
+      border-radius:50%;
+      filter:blur(160px);
+      opacity:.4;
+      z-index:-1;
+    }
+
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(18px);
+      background:rgba(255,255,255,.7);
+      border-bottom:1px solid rgba(0,0,0,.05);
+    }
+
+    .navbar{
+      width:90%;
+      margin:auto;
+      height:85px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:34px;
+      font-weight:800;
+      background:linear-gradient(90deg,#2563eb,#7c3aed,#ec4899);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    nav a{
+      text-decoration:none;
+      margin-left:30px;
+      color:#111827;
+      font-weight:500;
+      transition:.3s;
+    }
+
+    nav a:hover{
+      color:#2563eb;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:140px 8% 80px;
+    }
+
+    .hero-content{
+      width:100%;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .hero-left h1{
+      font-size:76px;
+      line-height:1.1;
+      margin-bottom:25px;
+      font-weight:800;
+    }
+
+    .gradient{
+      background:linear-gradient(90deg,#2563eb,#7c3aed,#ec4899);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero-left p{
+      font-size:19px;
+      line-height:1.9;
+      color:#4b5563;
+      margin-bottom:40px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:17px 35px;
+      border:none;
+      border-radius:16px;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:.4s;
+    }
+
+    .btn-primary{
+      background:linear-gradient(90deg,#2563eb,#7c3aed);
+      color:white;
+      box-shadow:0 10px 30px rgba(124,58,237,.3);
+    }
+
+    .btn-secondary{
+      background:white;
+      border:2px solid #dbeafe;
+      color:#111827;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.03);
+    }
+
+    .hero-right{
+      position:relative;
+    }
+
+    .dashboard{
+      background:white;
+      padding:30px;
+      border-radius:35px;
+      box-shadow:0 20px 60px rgba(0,0,0,.08);
+    }
+
+    .dashboard-top{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:30px;
+    }
+
+    .mini-box{
+      background:#eff6ff;
+      padding:20px;
+      border-radius:20px;
+      width:48%;
+    }
+
+    .mini-box h3{
+      font-size:30px;
+      color:#2563eb;
+      margin-bottom:10px;
+    }
+
+    .progress-box{
+      margin-bottom:25px;
+    }
+
+    .progress-box p{
+      margin-bottom:10px;
+      font-weight:600;
+    }
+
+    .progress{
+      width:100%;
+      height:12px;
+      border-radius:20px;
+      background:#e5e7eb;
+      overflow:hidden;
+    }
+
+    .progress-bar{
+      height:100%;
+      border-radius:20px;
+      background:linear-gradient(90deg,#2563eb,#7c3aed);
+    }
+
+    section{
+      padding:120px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:58px;
+      margin-bottom:20px;
+      font-weight:800;
+    }
+
+    .section-subtitle{
+      text-align:center;
+      max-width:760px;
+      margin:auto;
+      line-height:1.8;
+      color:#6b7280;
+      margin-bottom:70px;
+      font-size:18px;
+    }
+
+    .features-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .feature-card{
+      background:white;
+      padding:40px;
+      border-radius:30px;
+      box-shadow:0 15px 40px rgba(0,0,0,.05);
+      transition:.4s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .feature-card:hover{
+      transform:translateY(-12px);
+    }
+
+    .feature-card::before{
+      content:'';
+      position:absolute;
+      width:180px;
+      height:180px;
+      background:#bfdbfe;
+      border-radius:50%;
+      top:-80px;
+      right:-80px;
+    }
+
+    .icon{
+      width:75px;
+      height:75px;
+      border-radius:22px;
+      background:linear-gradient(135deg,#2563eb,#7c3aed);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:30px;
+      color:white;
+      margin-bottom:25px;
+      position:relative;
+      z-index:2;
+    }
+
+    .feature-card h3{
+      font-size:28px;
+      margin-bottom:15px;
+      position:relative;
+      z-index:2;
+    }
+
+    .feature-card p{
+      color:#6b7280;
+      line-height:1.8;
+      position:relative;
+      z-index:2;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .stat-box{
+      background:linear-gradient(135deg,#2563eb,#7c3aed);
+      color:white;
+      padding:40px;
+      border-radius:28px;
+      text-align:center;
+      box-shadow:0 15px 40px rgba(124,58,237,.2);
+    }
+
+    .stat-box h2{
+      font-size:50px;
+      margin-bottom:10px;
+    }
+
+    .test-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .test-card{
+      background:white;
+      border-radius:30px;
+      padding:35px;
+      box-shadow:0 15px 40px rgba(0,0,0,.05);
+      transition:.4s;
+    }
+
+    .test-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .test-card h3{
+      font-size:28px;
+      margin-bottom:15px;
+    }
+
+    .test-card p{
+      color:#6b7280;
+      margin-bottom:25px;
+      line-height:1.8;
+    }
+
+    .start-btn{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:16px;
+      background:linear-gradient(90deg,#2563eb,#7c3aed);
+      color:white;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .start-btn:hover{
+      transform:scale(1.03);
+    }
+
+    .cta{
+      text-align:center;
+    }
+
+    .cta-box{
+      background:linear-gradient(135deg,#2563eb,#7c3aed,#ec4899);
+      padding:90px 40px;
+      border-radius:40px;
+      color:white;
+      box-shadow:0 25px 60px rgba(124,58,237,.3);
+    }
+
+    .cta-box h2{
+      font-size:60px;
+      margin-bottom:25px;
+    }
+
+    .cta-box p{
+      max-width:760px;
+      margin:auto;
+      line-height:1.9;
+      margin-bottom:35px;
+      font-size:18px;
+    }
+
+    .white-btn{
+      background:white;
+      color:#111827;
+    }
+
+    footer{
+      padding:40px 8%;
+      margin-top:80px;
+      text-align:center;
+      color:#6b7280;
+    }
+
+    @media(max-width:1000px){
+
+      .hero-content{
+        grid-template-columns:1fr;
+      }
+
+      .hero-left{
+        text-align:center;
+      }
+
+      .hero-buttons{
+        justify-content:center;
+      }
+
+      .hero-left h1{
+        font-size:56px;
+      }
+    }
+
+    @media(max-width:768px){
+
+      nav{
+        display:none;
+      }
+
+      .hero-left h1{
+        font-size:42px;
+      }
+
+      .section-title{
+        font-size:40px;
+      }
+
+      .cta-box h2{
+        font-size:42px;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="navbar">
+
+    <div class="logo">
+      NovaX
+    </div>
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Features</a>
+      <a href="#">Dashboard</a>
+      <a href="#">Tests</a>
+      <a href="#">Contact</a>
+    </nav>
+
+  </div>
+
+</header>
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="hero-left">
+
+      <h1>
+        The Most
+        <span class="gradient">
+          Advanced
+        </span>
+        AI Exam Platform
+      </h1>
+
+      <p>
+        Create online exams, AI generated mock tests,
+        student analytics, rankings, notes and smart dashboards
+        with a futuristic premium experience.
+      </p>
+
+      <div class="hero-buttons">
+
+        <button class="btn btn-primary">
+          Get Started
+        </button>
+
+        <button class="btn btn-secondary">
+          Live Demo
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="hero-right">
+
+      <div class="dashboard">
+
+        <div class="dashboard-top">
+
+          <div class="mini-box">
+            <h3>98%</h3>
+            <p>Student Success</p>
+          </div>
+
+          <div class="mini-box">
+            <h3>50K+</h3>
+            <p>Tests Conducted</p>
+          </div>
+
+        </div>
+
+        <div class="progress-box">
+          <p>Mathematics Progress</p>
+
+          <div class="progress">
+            <div class="progress-bar" style="width:88%"></div>
+          </div>
+        </div>
+
+        <div class="progress-box">
+          <p>Science Performance</p>
+
+          <div class="progress">
+            <div class="progress-bar" style="width:74%"></div>
+          </div>
+        </div>
+
+        <div class="progress-box">
+          <p>AI Analytics</p>
+
+          <div class="progress">
+            <div class="progress-bar" style="width:92%"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section>
+
+  <h2 class="section-title">
+    Premium Features
+  </h2>
+
+  <p class="section-subtitle">
+    Everything needed for a next generation learning and examination experience.
+  </p>
+
+  <div class="features-grid">
+
+    <div class="feature-card">
+
+      <div class="icon">🤖</div>
+
+      <h3>AI Questions</h3>
+
+      <p>
+        Automatically generate smart questions and mock tests instantly.
+      </p>
+
+    </div>
+
+    <div class="feature-card">
+
+      <div class="icon">📊</div>
+
+      <h3>Student Analytics</h3>
+
+      <p>
+        Track weak topics and analyze performance using AI insights.
+      </p>
+
+    </div>
+
+    <div class="feature-card">
+
+      <div class="icon">⚡</div>
+
+      <h3>Live Exams</h3>
+
+      <p>
+        Conduct real time online exams with live timer and ranking.
+      </p>
+
+    </div>
+
+    <div class="feature-card">
+
+      <div class="icon">🏆</div>
+
+      <h3>Leaderboard</h3>
+
+      <p>
+        Increase engagement with ranks, rewards and streak system.
+      </p>
+
+    </div>
+
+    <div class="feature-card">
+
+      <div class="icon">🎥</div>
+
+      <h3>Video Classes</h3>
+
+      <p>
+        Upload lectures, PDFs and notes for students easily.
+      </p>
+
+    </div>
+
+    <div class="feature-card">
+
+      <div class="icon">🌙</div>
+
+      <h3>Modern UI</h3>
+
+      <p>
+        Ultra modern responsive design with smooth animations.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section>
+
+  <div class="stats">
+
+    <div class="stat-box">
+      <h2>50K+</h2>
+      <p>Students</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>10K+</h2>
+      <p>Tests</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>99%</h2>
+      <p>Success Rate</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>24/7</h2>
+      <p>AI Support</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section>
+
+  <h2 class="section-title">
+    Popular Mock Tests
+  </h2>
+
+  <p class="section-subtitle">
+    Practice with AI generated tests and improve daily.
+  </p>
+
+  <div class="test-grid">
+
+    <div class="test-card">
+
+      <h3>Mathematics Test</h3>
+
+      <p>
+        50 Questions • 60 Minutes • Live Analytics
+      </p>
+
+      <button class="start-btn">
+        Start Test
+      </button>
+
+    </div>
+
+    <div class="test-card">
+
+      <h3>Science Mock Test</h3>
+
+      <p>
+        40 Questions • Instant Result • Rankings
+      </p>
+
+      <button class="start-btn">
+        Start Test
+      </button>
+
+    </div>
+
+    <div class="test-card">
+
+      <h3>English Grammar</h3>
+
+      <p>
+        30 Questions • AI Evaluation • Reports
+      </p>
+
+      <button class="start-btn">
+        Start Test
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="cta">
+
+  <div class="cta-box">
+
+    <h2>
+      Launch Your Dream Platform
+    </h2>
+
+    <p>
+      Build your futuristic AI powered education platform with beautiful design and premium experience.
+    </p>
+
+    <button class="btn white-btn">
+      Launch Now
+    </button>
+
+  </div>
+
+</section>
+
+<footer>
+
+  © 2026 NovaX AI Platform • Designed By Ansh
+
+</footer>
+
+</body>
+</html>
